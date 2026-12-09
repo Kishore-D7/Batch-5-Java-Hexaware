@@ -1,0 +1,95 @@
+FUNCTION insertion_sort(records)
+	comps <- 0
+	FOR i <- 1 TO LENGTH(records)-1
+		key <- records[i]
+		j <- i-1
+		WHILE j>=0
+			comps <- comps+1
+			IF records[j] <= key THEN BREAK
+			records[j+1] <= records[j]
+			j <- j-1
+		records[j+1] <- key
+	RETURN reocords, comps
+records <- [42, 17, 35, 8, 26]
+insertion_sort(records)
+
+
+INSERTION SORT – DRY RUN
+Input:
+records = [42, 17, 35, 8, 26]
+comps = 0
+
+PASS 1:
+i = 1
+key = 17
+j = 0
+
+Compare 42 and 17.
+42 > 17, so comps = 1.
+Shift 42 to the right.
+Insert 17.
+
+Array = [17, 42, 35, 8, 26]
+comps = 1
+
+PASS 2:
+i = 2
+key = 35
+j = 1
+
+Compare 42 and 35.
+42 > 35, so comps = 2.
+Shift 42 to the right.
+
+Compare 17 and 35.
+17 <= 35, so comps = 3.
+Stop shifting and insert 35.
+
+Array = [17, 35, 42, 8, 26]
+comps = 3
+
+PASS 3:
+i = 3
+key = 8
+j = 2
+
+Compare 42 and 8.
+42 > 8, so comps = 4.
+Shift 42.
+
+Compare 35 and 8.
+35 > 8, so comps = 5.
+Shift 35.
+
+Compare 17 and 8.
+17 > 8, so comps = 6.
+Shift 17.
+
+Insert 8 at the beginning.
+
+Array = [8, 17, 35, 42, 26]
+comps = 6
+
+PASS 4:
+i = 4
+key = 26
+j = 3
+
+Compare 42 and 26.
+42 > 26, so comps = 7.
+Shift 42.
+
+Compare 35 and 26.
+35 > 26, so comps = 8.
+Shift 35.
+
+Compare 17 and 26.
+17 <= 26, so comps = 9.
+Stop shifting and insert 26.
+
+Array = [8, 17, 26, 35, 42]
+comps = 9
+
+FINAL OUTPUT:
+Sorted records = [8, 17, 26, 35, 42]
+Total comparisons = 9

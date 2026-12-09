@@ -1,0 +1,90 @@
+FUNCTION preorder(node)
+	IF node == NULL THEN RETURN 
+	PRINT node.name
+	preorder(node.left)
+	preorder(node.right)
+FUNCTION inorder(node)
+	IF node == NULL THEN RETURN
+	inorder(node.left)
+	PRINT node.name
+	inorder(node.right)
+FUNCTION postorder
+	IF node == NULL THEN RETURN
+	postorder(node.left)
+	postorder(node.right)
+	PRINT node.name
+preorder(root)
+inorder(root)
+postorder(root)
+
+
+BINARY SEARCH TREE TRAVERSAL – DRY RUN
+categories = ["Java", "Cloud", "Python", "AI", "Data", "Mobile", "Web"]
+
+BST formed:
+
+          Java
+         /    \
+      Cloud  Python
+      /  \    /    \
+     AI  Data Mobile Web
+
+
+STEP 1: PREORDER TRAVERSAL
+
+Rule: ROOT → LEFT → RIGHT
+
+1. Visit Java (root).
+2. Visit Cloud (left of Java).
+3. Visit AI (left of Cloud).
+4. Visit Data (right of Cloud).
+5. Visit Python (right of Java).
+6. Visit Mobile (left of Python).
+7. Visit Web (right of Python).
+
+Output:
+Java Cloud AI Data Python Mobile Web
+
+
+STEP 2: INORDER TRAVERSAL
+
+Rule: LEFT → ROOT → RIGHT
+
+1. Visit AI (leftmost node).
+2. Visit Cloud.
+3. Visit Data.
+4. Visit Java (root).
+5. Visit Mobile.
+6. Visit Python.
+7. Visit Web.
+
+Output:
+AI Cloud Data Java Mobile Python Web
+
+
+STEP 3: POSTORDER TRAVERSAL
+
+Rule: LEFT → RIGHT → ROOT
+
+1. Visit AI.
+2. Visit Data.
+3. Visit Cloud.
+4. Visit Mobile.
+5. Visit Web.
+6. Visit Python.
+7. Visit Java (root).
+
+Output:
+AI Data Cloud Mobile Web Python Java
+
+
+FINAL OUTPUT:
+
+Preorder:
+Java Cloud AI Data Python Mobile Web
+
+Inorder:
+AI Cloud Data Java Mobile Python Web
+
+Postorder:
+AI Data Cloud Mobile Web Python Java

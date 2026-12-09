@@ -1,0 +1,137 @@
+FUNCTION search(node,name)
+	IF node == NULL THEN RETURN
+	IF name = node.name THEN RETURN TRUE
+	IF name < node.name THEN RETURN search(node.left,name)
+	ELSE RETURN search(node.right,name)
+PRINT search(root, "Data"), search(root, "DevOps")
+
+FOR EACH c IN ["DevOps", "Testing", "Java"]
+	IF search(root,c) THEN PRINT c,"Already Exists"
+	ELSE 
+		root <- insert(root,c)
+		PRINT c, "Inserted"
+inorder(root)
+
+
+BINARY SEARCH TREE – SEARCH AND INSERT DRY RUN
+INITIAL BST:
+
+          Java
+         /    \
+      Cloud  Python
+      /  \    /   \
+     AI  Data Mobile Web
+
+STEP 1: SEARCH "Data"
+
+search(root, "Data")
+
+1. Compare Data with Java.
+   Data < Java, move left.
+2. Compare Data with Cloud.
+   Data > Cloud, move right.
+3. Compare Data with Data.
+   Match found.
+
+Return TRUE.
+
+Output: TRUE
+
+
+STEP 2: SEARCH "DevOps"
+
+search(root, "DevOps")
+
+1. Compare DevOps with Java.
+   DevOps < Java, move left.
+2. Compare DevOps with Cloud.
+   DevOps > Cloud, move right.
+3. Compare DevOps with Data.
+   DevOps > Data, move right.
+4. Right child of Data is NULL.
+   Target not found.
+
+Return FALSE.
+
+Output: FALSE
+
+
+STEP 3: INSERT "DevOps"
+
+search(root, "DevOps") returns FALSE.
+
+1. DevOps < Java, move left.
+2. DevOps > Cloud, move right.
+3. DevOps > Data, move right.
+4. Right child of Data is NULL.
+5. Insert DevOps there.
+
+Output: DevOps Inserted
+
+DevOps is the right child of Data.
+
+
+STEP 4: INSERT "Testing"
+
+search(root, "Testing") returns FALSE.
+
+1. Testing > Java, move right.
+2. Testing > Python, move right.
+3. Testing < Web, move left.
+4. Left child of Web is NULL.
+5. Insert Testing there.
+
+Output: Testing Inserted
+
+Testing is the left child of Web.
+
+
+STEP 5: INSERT "Java"
+
+search(root, "Java") returns TRUE.
+
+Java already exists in the tree.
+
+Output: Java Already Exists
+
+No duplicate node is inserted.
+
+
+STEP 6: FINAL BST
+
+              Java
+             /    \
+          Cloud  Python
+          /  \    /   \
+         AI  Data Mobile Web
+                 \      /
+                DevOps Testing
+
+
+STEP 7: INORDER TRAVERSAL
+
+Rule: LEFT → ROOT → RIGHT
+
+1. Visit AI.
+2. Visit Cloud.
+3. Visit Data.
+4. Visit DevOps.
+5. Visit Java.
+6. Visit Mobile.
+7. Visit Python.
+8. Visit Testing.
+9. Visit Web.
+
+FINAL OUTPUT:
+
+Search Data = TRUE
+Search DevOps = FALSE
+
+DevOps Inserted
+Testing Inserted
+Java Already Exists
+
+Inorder:
+AI Cloud Data DevOps Java Mobile Python Testing Web
+
+Total categories = 9

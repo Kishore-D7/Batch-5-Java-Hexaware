@@ -1,0 +1,98 @@
+FUNCTION linear_search(ids,target)
+	comps <- 0
+	FOR i <- 0 TO LENGTH(ids)-1
+		comps <- comps+1
+		IF ids[i] == target THEN
+			RETURN i,comps
+	RETURN -1
+
+ids <- [101, 104, 108, 112, 115, 120, 123, 130]
+linear_search(ids, 120)
+linear_search(ids, 110)
+
+
+
+LINEAR SEARCH – DRY RUN
+Input:
+ids = [101, 104, 108, 112, 115, 120, 123, 130]
+
+TEST CASE 1:
+linear_search(ids, 120)
+
+comps = 0
+
+i = 0
+Compare 101 with 120.
+Not equal, comps = 1.
+
+i = 1
+Compare 104 with 120.
+Not equal, comps = 2.
+
+i = 2
+Compare 108 with 120.
+Not equal, comps = 3.
+
+i = 3
+Compare 112 with 120.
+Not equal, comps = 4.
+
+i = 4
+Compare 115 with 120.
+Not equal, comps = 5.
+
+i = 5
+Compare 120 with 120.
+Equal, comps = 6.
+Return (5, 6).
+
+Output = (5, 6)
+
+
+TEST CASE 2:
+linear_search(ids, 110)
+
+comps = 0
+
+i = 0
+Compare 101 with 110.
+Not equal, comps = 1.
+
+i = 1
+Compare 104 with 110.
+Not equal, comps = 2.
+
+i = 2
+Compare 108 with 110.
+Not equal, comps = 3.
+
+i = 3
+Compare 112 with 110.
+Not equal, comps = 4.
+
+i = 4
+Compare 115 with 110.
+Not equal, comps = 5.
+
+i = 5
+Compare 120 with 110.
+Not equal, comps = 6.
+
+i = 6
+Compare 123 with 110.
+Not equal, comps = 7.
+
+i = 7
+Compare 130 with 110.
+Not equal, comps = 8.
+
+Target not found.
+Return (-1, 8).
+
+Output = (-1, 8)
+
+
+FINAL RESULTS:
+
+linear_search(ids, 120) = (5, 6)
+linear_search(ids, 110) = (-1, 8)

@@ -1,0 +1,102 @@
+CLASS Stack
+	FUNCTION Stack()
+		this.items <- empty list
+	FUNCTION push(item)
+		APPEND item TO this.items
+	FUNCTION pop()
+		IF this.is_empty() THEN RETURN "Empty"
+		RETURN REMOVE LAST item from this.items
+	FUNCTION peek()
+		IF this.is_empty() THEN RETURN "Empty"
+		RETURN this.items[LENGTH(this.items)-1]
+	FUNCTION size()
+		RETURN LENGTH(this.items)
+	FUNCTION is_empty()
+		RETURN LENGTH(this.items) == 0
+
+stack <- NEW Stack()
+stack.push(10)
+stack.push(20)
+stack.push(30)
+stack.pop()
+stack.peek()
+stack.size()
+st <- NEW Stack()
+st.pop()
+
+
+DRY RUN – STACK (LIFO)
+TEST CASE:
+
+Initial:
+stack = []
+
+Step 1:
+stack.push(10)
+
+Add 10 to the stack.
+
+stack = [10]
+
+Step 2:
+stack.push(20)
+
+Add 20 to the stack.
+
+stack = [10, 20]
+
+Step 3:
+stack.push(30)
+
+Add 30 to the stack.
+
+stack = [10, 20, 30]
+
+Step 4:
+stack.pop()
+
+Remove the last element (30) from the stack.
+
+Popped element = 30
+
+stack = [10, 20]
+
+Step 5:
+stack.peek()
+
+Check the top element without removing it.
+
+Top element = 20
+
+stack = [10, 20]
+
+Step 6:
+stack.size()
+
+Count the number of elements.
+
+size = 2
+
+Step 7:
+Create a new stack.
+
+st = []
+
+Step 8:
+st.pop()
+
+Check whether the stack is empty.
+
+Since the stack is empty, return "Empty".
+
+FINAL OUTPUT:
+
+pop()  = 30
+peek() = 20
+size() = 2
+st.pop() = Empty
+
+FINAL STACK:
+
+stack = [10, 20]
+st = []

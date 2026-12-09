@@ -1,0 +1,89 @@
+FUNCTION recommend(batches,course,session,max_size)
+	best <- 0 
+	best_score <- 0
+	FOR EACH b in batches
+		IF b.seats == 0 THEN CONTINUE
+		points <- 0
+		IF b.course == course THEN points <- points+3
+		IF b.session == session THEN points <- points+2
+		IF b.seats <= max_size THEN points <- points+1
+		IF points > best_score THEN
+			best <- b
+			best_score <- points
+	RETURN best.name
+
+batches ← [
+    {name: "WD-M1", course: "WebDev", session: "Morning", seats: 2},
+    {name: "WD-E1", course: "WebDev", session: "Evening", seats: 0},
+    {name: "WD-E2", course: "WebDev", session: "Evening", seats: 6},
+    {name: "CL-E1", course: "Cloud",  session: "Evening", seats: 8}
+]
+
+
+recommend(batches, "WebDev", "Evening", 4)
+recommend(batches, "WebDev", "Morning", 4)
+recommend(batches, "Cloud", "Evening", 10)
+
+
+DRY RUN – HEURISTIC APPROACH (RECOMMENDATION)
+TEST CASE 1:
+
+Input:
+batches = [
+{name: "WD-M1", course: "WebDev", session: "Morning", seats: 2},
+{name: "WD-E1", course: "WebDev", session: "Evening", seats: 0},
+{name: "WD-E2", course: "WebDev", session: "Evening", seats: 6},
+{name: "CL-E1", course: "Cloud", session: "Evening", seats: 8}
+]
+
+course = "WebDev"
+session = "Evening"
+max_size = 4
+
+Initial values:
+best = 0
+best_score = 0
+
+Step 1: WD-M1
+Course matches → +3
+Session does not match → +0
+Seats = 2, which is <= 4 → +1
+
+points = 4
+
+Since 4 > best_score (0):
+best = WD-M1
+best_score = 4
+
+Step 2: WD-E1
+Seats = 0
+Batch is full, so CONTINUE.
+Skip this batch.
+
+Step 3: WD-E2
+Course matches → +3
+Session matches → +2
+Seats = 6, which is not <= 4 → +0
+
+points = 5
+
+Since 5 > best_score (4):
+best = WD-E2
+best_score = 5
+
+Step 4: CL-E1
+Course does not match → +0
+Session matches → +2
+Seats = 8, which is not <= 4 → +0
+
+points = 2
+
+Since 2 is not greater than best_score (5):
+No change.
+
+Final values:
+best = WD-E2
+best_score = 5
+
+OUTPUT:
+WD-E2

@@ -1,0 +1,112 @@
+CLASS ListQueue
+	FUNCTION ListQueue()
+		this.items <- empty list
+		this.shift <- 0
+	FUNCTION enqueue(item)
+		APPEND item TO this.items
+	FUNCTION dequeue()
+		IF this.is_empty() THEN "Empty"
+		front <- this.items[0]
+		this.shift <- this.shift + LENGTH(this.items)-1
+		REMOVE FIRST FROM this.items
+		RETURN front
+	FUNCTION peek()
+		IF this.is_empty() THEN RETURN "Empty"
+		RETURN this.items[0]
+	FUNCTION size()
+		RETURN LENGTH(this.items)
+	FUNCTION is_empty()
+		RETURN LENGTH(this.items) == 0
+	FUNCTION shift_count
+		IF this.is_empty() THEN RETURN "Empty"
+		RETURN this.shift
+
+queue <- NEW ListQueue()
+queue.enqueue("A")
+queue.enqueue("B")
+queue.enqueue("C")
+queue.dequeue()
+queue.peek()
+queue.size()
+queue.shift_count()
+
+
+DRY RUN – QUEUE (FIFO)
+TEST CASE:
+
+Initial:
+queue = []
+shift = 0
+
+Step 1:
+queue.enqueue("A")
+
+Add A to the queue.
+
+queue = [A]
+shift = 0
+
+Step 2:
+queue.enqueue("B")
+
+Add B to the queue.
+
+queue = [A, B]
+shift = 0
+
+Step 3:
+queue.enqueue("C")
+
+Add C to the queue.
+
+queue = [A, B, C]
+shift = 0
+
+Step 4:
+queue.dequeue()
+
+Remove the first element (A) from the queue.
+
+front = A
+
+shift = shift + LENGTH(queue.items) - 1
+shift = 0 + 3 - 1
+shift = 2
+
+Remove A from the queue.
+
+queue = [B, C]
+
+Return A.
+
+Step 5:
+queue.peek()
+
+peek = B
+
+Return B.
+
+Step 6:
+queue.size()
+
+Count the number of elements.
+
+size = 2
+
+Step 7:
+queue.shift_count()
+
+Queue is not empty.
+
+Return shift = 2.
+
+FINAL OUTPUT:
+
+dequeue() = A
+peek() = B
+size() = 2
+shifts = 2
+
+FINAL QUEUE:
+
+queue = [B, C]

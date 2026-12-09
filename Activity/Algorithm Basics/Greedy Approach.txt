@@ -1,0 +1,113 @@
+FUNCTION allocate(learners, capacities)
+	remaining <- Copy of capacities
+	result <- empty per batch
+	waitlist <- empty list
+	FOR EACH learner IN learners
+		placed <- FALSE
+		FOR EACH batch IN capacities
+			IF remaining[batch] >0 THEN
+				ADD learner TO result[batch]
+				remaining[batch] <- remaining[batch] -1
+				placed <- TRUE
+				BREAK
+		IF NOT placed THEN ADD learner TO waitlist
+	RETURN result,waitlist
+
+DRY RUN – FIRST-FIT ALLOCATION
+
+TEST CASE 1:
+
+Input:
+learners = [L1, L2, L3, L4, L5, L6, L7, L8]
+capacities = {X: 3, Y: 2, Z: 2}
+
+Initial values:
+remaining = {X: 3, Y: 2, Z: 2}
+result = {X: [], Y: [], Z: []}
+waitlist = []
+
+Step 1:
+Learner = L1
+X has 3 available seats.
+Allocate L1 to X.
+remaining = {X: 2, Y: 2, Z: 2}
+placed = TRUE
+
+Step 2:
+Learner = L2
+X has 2 available seats.
+Allocate L2 to X.
+remaining = {X: 1, Y: 2, Z: 2}
+placed = TRUE
+
+Step 3:
+Learner = L3
+X has 1 available seat.
+Allocate L3 to X.
+remaining = {X: 0, Y: 2, Z: 2}
+placed = TRUE
+
+Step 4:
+Learner = L4
+X has 0 available seats. Skip X.
+Y has 2 available seats.
+Allocate L4 to Y.
+remaining = {X: 0, Y: 1, Z: 2}
+placed = TRUE
+
+Step 5:
+Learner = L5
+X has 0 available seats. Skip X.
+Y has 1 available seat.
+Allocate L5 to Y.
+remaining = {X: 0, Y: 0, Z: 2}
+placed = TRUE
+
+Step 6:
+Learner = L6
+X has 0 available seats. Skip X.
+Y has 0 available seats. Skip Y.
+Z has 2 available seats.
+Allocate L6 to Z.
+remaining = {X: 0, Y: 0, Z: 1}
+placed = TRUE
+
+Step 7:
+Learner = L7
+X has 0 available seats. Skip X.
+Y has 0 available seats. Skip Y.
+Z has 1 available seat.
+Allocate L7 to Z.
+remaining = {X: 0, Y: 0, Z: 0}
+placed = TRUE
+
+Step 8:
+Learner = L8
+X has 0 available seats. Skip X.
+Y has 0 available seats. Skip Y.
+Z has 0 available seats. Skip Z.
+No available batch found.
+placed = FALSE
+
+Since placed = FALSE:
+Add L8 to waitlist.
+
+Final Allocation:
+
+X = [L1, L2, L3]
+Y = [L4, L5]
+Z = [L6, L7]
+
+Waitlist = [L8]
+
+FINAL OUTPUT:
+
+X: 3 learners
+Y: 2 learners
+Z: 2 learners
+
+Waitlist: L8
+
+Total learners = 8
+Allocated learners = 7
+Waitlisted learners = 1

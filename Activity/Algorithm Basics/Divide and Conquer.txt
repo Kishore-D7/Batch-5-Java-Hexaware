@@ -1,0 +1,60 @@
+FUNCTION count_steps(ids, target)
+	low ← 0, high ← LENGTH(ids) - 1, steps ← 0
+	WHILE low <= high
+	steps ← steps + 1
+	mid ← FLOOR((low + high) / 2)
+	IF ids[mid] = target THEN RETURN mid, steps
+	IF ids[mid] < target THEN low ← mid + 1
+	ELSE high ← mid - 1
+RETURN -1, steps
+
+
+data ← [3, 8, 15, 21, 34, 42, 57, 63, 71]
+PRINT count_steps(data, 57)
+PRINT count_steps(data, 3)
+PRINT count_steps(data, 9)
+
+
+DRY RUN – BINARY SEARCH (COUNT STEPS)
+TEST CASE 1:
+
+Input:
+ids = [3, 8, 15, 21, 34, 42, 57, 63, 71]
+target = 57
+
+Initial values:
+low = 0
+high = 8
+steps = 0
+
+Step 1:
+steps = steps + 1 = 1
+
+mid = FLOOR((low + high) / 2)
+mid = FLOOR((0 + 8) / 2) = 4
+
+ids[4] = 34
+
+34 = 57? FALSE
+34 < 57? TRUE
+
+low = mid + 1
+low = 4 + 1 = 5
+
+Step 2:
+steps = steps + 1 = 2
+
+mid = FLOOR((5 + 8) / 2)
+mid = FLOOR(13 / 2) = 6
+
+ids[6] = 57
+
+57 = 57? TRUE
+
+Target found!
+
+RETURN mid, steps
+RETURN 6, 2
+
+FINAL OUTPUT:
+(6, 2)

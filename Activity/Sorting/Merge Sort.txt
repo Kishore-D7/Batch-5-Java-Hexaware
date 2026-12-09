@@ -1,0 +1,111 @@
+comps <- 0
+FUNCTION merge_sort(records)
+	IF LENGTH(records) <=1 RETURN records
+	mid <- FLOOR(LENGTH(records)/2)
+	left <- merge_sort(records[0... mid-1])
+	right <- merge_sort(records[mid... end])
+	RETURN merge(left,right)
+FUNCTION merge(left,right)
+	result <- empty list
+	i <- 0, j <- 0
+	WHILE i <- LENGTH(left) AND j <- LENGTH(right)
+		comps <- comps+1
+		IF left[i] <= right[i] THEN
+			APPEND left[i] TO result,
+			i <- i+1
+		ELSE
+			APPEND right[i] TO result,
+			j <- j+1
+	APPEND left[i...] TO result
+	APPEND right[j...] TO result
+	RESULT result 
+records <- [42, 17, 35, 8, 26]
+merge_sort(records)
+
+
+MERGE SORT – DRY RUN
+Input:
+records = [42, 17, 35, 8, 26]
+comps = 0
+
+STEP 1: DIVIDE THE ARRAY
+
+[42, 17, 35, 8, 26]
+
+Divide into:
+
+left  = [42, 17]
+right = [35, 8, 26]
+
+Further divide:
+
+[42, 17] → [42] and [17]
+
+[35, 8, 26] → [35] and [8, 26]
+
+[8, 26] → [8] and [26]
+
+Now all subarrays contain one element.
+
+STEP 2: MERGE THE ARRAYS
+
+Merge [42] and [17]:
+
+Compare 42 and 17.
+42 > 17, so comps = 1.
+Append 17, then append remaining 42.
+
+Result = [17, 42]
+
+Merge [8] and [26]:
+
+Compare 8 and 26.
+8 <= 26, so comps = 2.
+Append 8, then append remaining 26.
+
+Result = [8, 26]
+
+Merge [35] and [8, 26]:
+
+Compare 35 and 8.
+35 > 8, so comps = 3.
+Append 8.
+
+Compare 35 and 26.
+35 > 26, so comps = 4.
+Append 26.
+
+Append remaining 35.
+
+Result = [8, 26, 35]
+
+STEP 3: FINAL MERGE
+
+Merge [17, 42] and [8, 26, 35]:
+
+Compare 17 and 8.
+17 > 8, so comps = 5.
+Append 8.
+
+Compare 17 and 26.
+17 <= 26, so comps = 6.
+Append 17.
+
+Compare 42 and 26.
+42 > 26, so comps = 7.
+Append 26.
+
+Compare 42 and 35.
+42 > 35, so comps = 8.
+Append 35.
+
+Append remaining 42.
+
+Final result = [8, 17, 26, 35, 42]
+
+FINAL OUTPUT:
+
+Sorted records = [8, 17, 26, 35, 42]
+Total comparisons = 8
+
+

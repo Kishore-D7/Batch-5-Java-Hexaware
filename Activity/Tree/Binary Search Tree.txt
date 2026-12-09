@@ -1,0 +1,164 @@
+CLASS Node
+	FUNCTION Node(name)
+		this.name <- name
+		this.left <- NULL
+		this.right <- NULL
+	FUNCTION insert(node,name)
+		IF node == NULL THEN RETURN NEW Node(name)
+		IF name < node.name THEN
+			node.left <- insert(node.left,name)
+		ELSE
+			node.right <- insert(node.right,name)
+		RETURN node
+	FUNCTION count_nodes(node)
+		IF node == NULL THEN RETURN 0
+		RETURN 1 + count_nodes(node.left) + count_nodes(node.right)
+	FUNCTION height(node)
+		IF node == NULL THEN RETURN -1
+		RETURN 1 + MAX(height(node.left),height(node.right))
+
+root <- NULL
+categories ← ["Java", "Cloud", "Python", "AI", "Data", "Mobile", "Web"]
+FOR EACH c IN categories
+	root <- insert(root,c)
+PRINT root.name, root.left.name, root.right.left.name
+PRINT count_nodes(root)
+PRINT height(root)
+
+
+BINARY SEARCH TREE (BST) – DRY RUN
+
+Input:
+categories = ["Java", "Cloud", "Python", "AI", "Data", "Mobile", "Web"]
+
+Initially:
+root = NULL
+
+STEP 1: INSERT CATEGORIES
+
+1. Insert "Java"
+   root is NULL, so create a new node.
+   Tree:
+   Java
+
+2. Insert "Cloud"
+   Cloud < Java, so insert to the left.
+
+       Java
+      /
+   Cloud
+
+3. Insert "Python"
+   Python > Java, so insert to the right.
+
+       Java
+      /    
+   Cloud  Python
+
+4. Insert "AI"
+   AI < Java.
+   AI < Cloud.
+   Insert to the left of Cloud.
+
+          Java
+         /    \
+      Cloud  Python
+      /
+     AI
+
+5. Insert "Data"
+   Data < Java.
+   Data > Cloud.
+   Insert to the right of Cloud.
+
+          Java
+         /    \
+      Cloud  Python
+      /  \
+     AI  Data
+
+6. Insert "Mobile"
+   Mobile > Java.
+   Mobile < Python.
+   Insert to the left of Python.
+
+          Java
+         /    \
+      Cloud  Python
+      /  \    /
+     AI  Data Mobile
+
+7. Insert "Web"
+   Web > Java.
+   Web > Python.
+   Insert to the right of Python.
+
+          Java
+         /    \
+      Cloud  Python
+      /  \    /    \
+     AI  Data Mobile Web
+
+
+STEP 2: PRINT ROOT AND CHILD NODES
+
+root.name = Java
+
+root.left.name = Cloud
+
+root.right.left.name = Mobile
+
+Output:
+Java
+Cloud
+Mobile
+
+
+STEP 3: COUNT NODES
+
+count_nodes(root)
+
+Java   = 1
+Cloud  = 1
+Python = 1
+AI     = 1
+Data   = 1
+Mobile = 1
+Web    = 1
+
+Total nodes = 7
+
+Output:
+7
+
+
+STEP 4: FIND HEIGHT
+
+Height of a NULL node = -1
+
+Leaf nodes:
+AI     = 0
+Data   = 0
+Mobile = 0
+Web    = 0
+
+Cloud:
+1 + MAX(0, 0) = 1
+
+Python:
+1 + MAX(0, 0) = 1
+
+Java:
+1 + MAX(1, 1) = 2
+
+Output:
+2
+
+
+FINAL OUTPUT:
+
+Java
+Cloud
+Mobile
+7
+2
