@@ -1,0 +1,340 @@
+FUNCTION rolling_scroes(tests,k)
+	IF k > LENGHT(tests) THEN RETURN NULL
+	averages <- empty list
+	window <- 0
+	best <- -1
+	best_start <- 0
+	FOR right <- 0 TO LENGTH(tests)-1
+		window <- window+tests[right]
+		IF right >= k THEN
+			window <- window - tests[right-k]
+		IF right >= k-1 THEN
+			APPEND ROUND (window/k,1) TO averages
+			IF window > best THEN
+				best <- window
+				best_start <- right-k+1
+	RETURN averages,best_start+1
+PRINT rolling_scores([62, 70, 68, 75, 81, 79, 88, 84], 3)
+
+
+TEST CASE: ROLLING SCORES
+Input:
+tests = [62, 70, 68, 75, 81, 79, 88, 84]
+k = 3
+
+Initial values:
+averages = []
+window = 0
+best = -1
+best_start = 0
+
+
+ITERATION 1: right = 0
+
+tests[0] = 62
+
+window = 0 + 62
+window = 62
+
+Check right >= k:
+0 >= 3 -> FALSE
+
+Check right >= k-1:
+0 >= 2 -> FALSE
+
+No average calculated.
+
+Current values:
+window = 62
+averages = []
+best = -1
+best_start = 0
+
+
+ITERATION 2: right = 1
+
+tests[1] = 70
+
+window = 62 + 70
+window = 132
+
+Check right >= k:
+1 >= 3 -> FALSE
+
+Check right >= k-1:
+1 >= 2 -> FALSE
+
+No average calculated.
+
+Current values:
+window = 132
+averages = []
+best = -1
+best_start = 0
+
+
+ITERATION 3: right = 2
+
+tests[2] = 68
+
+window = 132 + 68
+window = 200
+
+Check right >= k:
+2 >= 3 -> FALSE
+
+Check right >= k-1:
+2 >= 2 -> TRUE
+
+Average = 200 / 3
+        = 66.7
+
+APPEND 66.7 TO averages
+
+averages = [66.7]
+
+Check window > best:
+200 > -1 -> TRUE
+
+best = 200
+best_start = 2-3+1
+           = 0
+
+Current window:
+[62, 70, 68]
+
+Current values:
+window = 200
+best = 200
+best_start = 0
+
+
+ITERATION 4: right = 3
+
+tests[3] = 75
+
+Add current element:
+window = 200 + 75
+window = 275
+
+Check right >= k:
+3 >= 3 -> TRUE
+
+Remove oldest element:
+window = 275 - tests[3-3]
+window = 275 - tests[0]
+window = 275 - 62
+window = 213
+
+Current window:
+[70, 68, 75]
+
+Check right >= k-1:
+3 >= 2 -> TRUE
+
+Average = 213 / 3
+        = 71.0
+
+APPEND 71.0 TO averages
+
+averages = [66.7, 71.0]
+
+Check window > best:
+213 > 200 -> TRUE
+
+best = 213
+best_start = 3-3+1
+           = 1
+
+Current values:
+window = 213
+best = 213
+best_start = 1
+
+
+ITERATION 5: right = 4
+
+tests[4] = 81
+
+Add current element:
+window = 213 + 81
+window = 294
+
+Remove oldest element:
+window = 294 - tests[4-3]
+window = 294 - tests[1]
+window = 294 - 70
+window = 224
+
+Current window:
+[68, 75, 81]
+
+Average = 224 / 3
+        = 74.7
+
+APPEND 74.7 TO averages
+
+averages = [66.7, 71.0, 74.7]
+
+Check window > best:
+224 > 213 -> TRUE
+
+best = 224
+best_start = 4-3+1
+           = 2
+
+Current values:
+window = 224
+best = 224
+best_start = 2
+
+
+ITERATION 6: right = 5
+
+tests[5] = 79
+
+Add current element:
+window = 224 + 79
+window = 303
+
+Remove oldest element:
+window = 303 - tests[5-3]
+window = 303 - tests[2]
+window = 303 - 68
+window = 235
+
+Current window:
+[75, 81, 79]
+
+Average = 235 / 3
+        = 78.3
+
+APPEND 78.3 TO averages
+
+averages = [66.7, 71.0, 74.7, 78.3]
+
+Check window > best:
+235 > 224 -> TRUE
+
+best = 235
+best_start = 5-3+1
+           = 3
+
+Current values:
+window = 235
+best = 235
+best_start = 3
+
+
+ITERATION 7: right = 6
+
+tests[6] = 88
+
+Add current element:
+window = 235 + 88
+window = 323
+
+Remove oldest element:
+window = 323 - tests[6-3]
+window = 323 - tests[3]
+window = 323 - 75
+window = 248
+
+Current window:
+[81, 79, 88]
+
+Average = 248 / 3
+        = 82.7
+
+APPEND 82.7 TO averages
+
+averages = [66.7, 71.0, 74.7, 78.3, 82.7]
+
+Check window > best:
+248 > 235 -> TRUE
+
+best = 248
+best_start = 6-3+1
+           = 4
+
+Current values:
+window = 248
+best = 248
+best_start = 4
+
+
+ITERATION 8: right = 7
+
+tests[7] = 84
+
+Add current element:
+window = 248 + 84
+window = 332
+
+Remove oldest element:
+window = 332 - tests[7-3]
+window = 332 - tests[4]
+window = 332 - 81
+window = 251
+
+Current window:
+[79, 88, 84]
+
+Average = 251 / 3
+        = 83.7
+
+APPEND 83.7 TO averages
+
+averages = [66.7, 71.0, 74.7, 78.3, 82.7, 83.7]
+
+Check window > best:
+251 > 248 -> TRUE
+
+best = 251
+best_start = 7-3+1
+           = 5
+
+Current values:
+window = 251
+best = 251
+best_start = 5
+
+
+FINAL VALUES:
+
+averages = [66.7, 71.0, 74.7, 78.3, 82.7, 83.7]
+
+best = 251
+best_start = 5
+
+
+RETURN CALCULATION:
+
+Starting test = best_start + 1
+              = 5 + 1
+              = Test 6
+
+
+HIGHEST SCORING WINDOW:
+
+Test 6 = 79
+Test 7 = 88
+Test 8 = 84
+
+Total = 79 + 88 + 84
+      = 251
+
+Average = 251 / 3
+        = 83.7
+
+
+FINAL OUTPUT:
+
+Rolling Averages:
+[66.7, 71.0, 74.7, 78.3, 82.7, 83.7]
+
+Best Starting Test:
+6
+
+Highest Average:
+83.7

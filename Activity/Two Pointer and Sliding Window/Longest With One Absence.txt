@@ -1,0 +1,171 @@
+FUNCTION longest_with_one_absence(days)
+	left <- 0, absence <- 0, best <- 0, best_start <- 0
+	FOR right <- 0 TO LENGTH(days)-1
+		IF days[right] == 0 THEN absence <- absence + 1
+		WHILE absence >1
+			IF days[left] == 0 THEN absence <- absence - 1
+			left <- left + 1
+		IF right-left+1 > best THEN
+			best <- right-left+1
+			best_start <- left
+	RETURN best,best_start+1,best_start+best
+FOR EACH (name, days) IN attendance
+	PRINT name, longest_with_one_absence(days)
+
+
+
+DRY RUN – LONGEST WINDOW WITH AT MOST ONE ABSENCE
+ANU
+Attendance:
+[1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+
+Initial values:
+left = 0
+absence = 0
+best = 0
+best_start = 0
+
+Day 1 (right = 0):
+days[0] = 1
+absence = 0
+Window = Day 1
+Length = 1
+best = 1
+best_start = 0
+
+Day 2 (right = 1):
+days[1] = 1
+absence = 0
+Window = Day 1–2
+Length = 2
+best = 2
+best_start = 0
+
+Day 3 (right = 2):
+days[2] = 0
+absence = 1
+Window = Day 1–3
+Length = 3
+best = 3
+best_start = 0
+
+Day 4 (right = 3):
+days[3] = 1
+absence = 1
+Window = Day 1–4
+Length = 4
+best = 4
+best_start = 0
+
+Day 5 (right = 4):
+days[4] = 1
+absence = 1
+Window = Day 1–5
+Length = 5
+best = 5
+best_start = 0
+
+Day 6 (right = 5):
+days[5] = 1
+absence = 1
+Window = Day 1–6
+Length = 6
+best = 6
+best_start = 0
+
+Day 7 (right = 6):
+days[6] = 1
+absence = 1
+Window = Day 1–7
+Length = 7
+best = 7
+best_start = 0
+
+Day 8 (right = 7):
+days[7] = 0
+absence = 2
+WHILE absence > 1:
+Remove Day 1, days[0] = 1
+left = 1, absence = 2
+
+Remove Day 2, days[1] = 1
+left = 2, absence = 2
+
+Remove Day 3, days[2] = 0
+left = 3, absence = 1
+
+Window = Day 4–8
+Length = 5
+best remains 7
+best_start = 0
+
+Day 9 (right = 8):
+days[8] = 1
+absence = 1
+Window = Day 4–9
+Length = 6
+best remains 7
+
+Day 10 (right = 9):
+days[9] = 1
+absence = 1
+Window = Day 4–10
+Length = 7
+best remains 7
+
+Day 11 (right = 10):
+days[10] = 1
+absence = 1
+Window = Day 4–11
+Length = 8
+best = 8
+best_start = 3
+
+Day 12 (right = 11):
+days[11] = 1
+absence = 1
+Window = Day 4–12
+Length = 9
+best = 9
+best_start = 3
+
+Day 13 (right = 12):
+days[12] = 1
+absence = 1
+Window = Day 4–13
+Length = 10
+best = 10
+best_start = 3
+
+Day 14 (right = 13):
+days[13] = 0
+absence = 2
+WHILE absence > 1:
+Remove Day 4, days[3] = 1
+left = 4, absence = 2
+
+Remove Day 5, days[4] = 1
+left = 5, absence = 2
+
+Remove Day 6, days[5] = 1
+left = 6, absence = 2
+
+Remove Day 7, days[6] = 1
+left = 7, absence = 2
+
+Remove Day 8, days[7] = 0
+left = 8, absence = 1
+
+Window = Day 9–14
+Length = 6
+best remains 10
+
+Final:
+best = 10
+best_start = 3
+
+Start Day = best_start + 1 = 4
+End Day = best_start + best = 13
+
+Output:
+Anu (10, 4, 13)

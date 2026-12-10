@@ -1,0 +1,382 @@
+CLASS HashTable
+	FUNCTION HashTable(size)
+		this.buckets <- array of size
+		this.count <- 0
+	FUNCTION put(key,value)
+		b <- key MOD LENGTH(this.buckets)
+		FOR EACH pair IN this.buckets[b]
+			IF pair.key == key
+				pair.value <- value
+				RETURN
+		APPEND (key,value) TO this.buckets[b]
+		this.count <- count+1
+		IF this.count/LENGTH(this.buckets) > 0.75 THEN this.resize()
+	FUNCTION get(key)
+		b <- key MOD LENGTH(this.bucket)
+		FOR EACH pair IN this.buckets[b]
+			IF pair.key == key RETURN pair.value
+		RETURN NULL
+	FUNCTION remove(key)
+		b <- key MOD LENGTH(this.buckets)
+		FOR EACH pair IN this.buckets[b]
+			IF pair.key == key THEN
+				REMOVE pair form this.buckets[b]
+				count <- count-1
+				RETURN TRUE
+		RETURN FALSE
+	FUCTION resize()
+		old <- this.buckets 
+		this.buckets <- array of (2 * LENGTH(old) +1 )
+		this.count <- 0
+		FOR EACH bucket IN old
+			FOR EACH pair IN bucket
+				this.put(pair.key,pair.value)
+
+learners ← [
+    (1012, "Anu"),
+    (1025, "Bala"),
+    (1033, "Chitra"),
+    (1041, "Esha"),
+    (1056, "Dev"),
+    (1064, "Farah"),
+    (1078, "Gopal")
+]
+ht ← NEW HashTable(7)
+
+FOR EACH learner IN learners
+    ht.put(learner.key, learner.value)
+
+
+HASH TABLE – COMPLETE DRY RUN
+STEP 1: INITIALIZE HASHTABLE
+
+this.buckets ← 7 empty lists
+this.count ← 0
+
+Initially, all 7 buckets are empty.
+
+STEP 2: INSERT 7 LEARNERS
+
+Hash function:
+
+b ← key MOD LENGTH(this.buckets)
+
+Initially, bucket size = 7.
+
+Insert (1012, "Anu"):
+
+1012 % 7 = 4
+Bucket 4 → (1012, Anu)
+Count = 1
+
+Insert (1025, "Bala"):
+
+1025 % 7 = 3
+Bucket 3 → (1025, Bala)
+Count = 2
+
+Insert (1033, "Chitra"):
+
+1033 % 7 = 4
+Bucket 4 → (1012, Anu) → (1033, Chitra)
+Count = 3
+
+Insert (1041, "Esha"):
+
+1041 % 7 = 5
+Bucket 5 → (1041, Esha)
+Count = 4
+
+Insert (1056, "Dev"):
+
+1056 % 7 = 0
+Bucket 0 → (1056, Dev)
+Count = 5
+
+Insert (1064, "Farah"):
+
+1064 % 7 = 1
+Bucket 1 → (1064, Farah)
+Count = 6
+
+Insert (1078, "Gopal"):
+
+1078 % 7 = 1
+Bucket 1 → (1064, Farah) → (1078, Gopal)
+Count = 7
+
+After inserting all 7 learners:
+
+Bucket 0 → (1056, Dev)
+Bucket 1 → (1064, Farah) → (1078, Gopal)
+Bucket 2 → Empty
+Bucket 3 → (1025, Bala)
+Bucket 4 → (1012, Anu) → (1033, Chitra)
+Bucket 5 → (1041, Esha)
+Bucket 6 → Empty
+
+Calculate the load factor:
+
+Load Factor = count / bucket size
+= 7 / 7
+= 1.0
+
+Check the condition:
+
+1.0 > 0.75
+TRUE
+
+Therefore, resize() is called.
+
+STEP 3: RESIZE THE HASHTABLE
+
+Execute:
+
+old ← this.buckets
+
+this.buckets ← array of (2 \* LENGTH(old) + 1) empty lists
+
+this.count ← 0
+
+Calculate the new bucket size:
+
+New Size = 2 * 7 + 1
+= 15
+
+Now, all old key-value pairs are inserted again using the new hash function.
+
+b ← key MOD 15
+
+Rehash (1012, "Anu"):
+
+1012 % 15 = 7
+Bucket 7 → (1012, Anu)
+Count = 1
+
+Rehash (1025, "Bala"):
+
+1025 % 15 = 5
+Bucket 5 → (1025, Bala)
+Count = 2
+
+Rehash (1033, "Chitra"):
+
+1033 % 15 = 13
+Bucket 13 → (1033, Chitra)
+Count = 3
+
+Rehash (1041, "Esha"):
+
+1041 % 15 = 6
+Bucket 6 → (1041, Esha)
+Count = 4
+
+Rehash (1056, "Dev"):
+
+1056 % 15 = 6
+Bucket 6 → (1041, Esha) → (1056, Dev)
+Count = 5
+
+Rehash (1064, "Farah"):
+
+1064 % 15 = 14
+Bucket 14 → (1064, Farah)
+Count = 6
+
+Rehash (1078, "Gopal"):
+
+1078 % 15 = 13
+Bucket 13 → (1033, Chitra) → (1078, Gopal)
+Count = 7
+
+After resizing, the new bucket structure is:
+
+Bucket 0 → Empty
+Bucket 1 → Empty
+Bucket 2 → Empty
+Bucket 3 → Empty
+Bucket 4 → Empty
+Bucket 5 → (1025, Bala)
+Bucket 6 → (1041, Esha) → (1056, Dev)
+Bucket 7 → (1012, Anu)
+Bucket 8 → Empty
+Bucket 9 → Empty
+Bucket 10 → Empty
+Bucket 11 → Empty
+Bucket 12 → Empty
+Bucket 13 → (1033, Chitra) → (1078, Gopal)
+Bucket 14 → (1064, Farah)
+
+Now:
+
+Bucket Size = 15
+Count = 7
+
+Load Factor = 7 / 15
+= 0.466
+
+STEP 4: TEST get(1033)
+
+Execute:
+
+ht.get(1033)
+
+Calculate the bucket index:
+
+b ← 1033 % 15
+b← 13
+
+Go to bucket 13:
+
+Bucket 13:
+(1033, Chitra) → (1078, Gopal)
+
+Check the first pair:
+
+pair.key == 1033
+TRUE
+
+Return the corresponding value:
+
+RETURN "Chitra"
+
+Output:
+
+Chitra
+
+STEP 5: TEST get(1099)
+
+Execute:
+
+ht.get(1099)
+
+Calculate the bucket index:
+
+b ← 1099 % 15
+b← 4
+
+Go to bucket 4:
+
+Bucket 4 → Empty
+
+No matching pair is found.
+
+RETURN NULL
+
+Output:
+
+NULL
+
+STEP 6: UPDATE put(1033, "Chitra K")
+
+Execute:
+
+ht.put(1033, "Chitra K")
+
+Calculate the bucket index:
+
+b ← 1033 % 15
+b ← 13
+
+Go to bucket 13:
+
+Bucket 13:
+(1033, Chitra) → (1078, Gopal)
+
+Check the first pair:
+
+pair.key == 1033
+TRUE
+
+Update the existing value:
+
+pair.value ← "Chitra K"
+
+RETURN
+
+The existing value is updated. No new pair is inserted.
+
+Count = 7 (unchanged)
+
+Now execute:
+
+ht.get(1033)
+
+Output:
+
+Chitra K
+
+STEP 7: TEST remove(1012)
+
+Execute:
+
+ht.remove(1012)
+
+Calculate the bucket index:
+
+b ← 1012 % 15
+b← 7
+
+Go to bucket 7:
+
+Bucket 7:
+(1012, Anu)
+
+Check:
+
+pair.key == 1012
+TRUE
+
+Remove the matching pair:
+
+REMOVE pair FROM this.buckets[7]
+
+this.count ← this.count - 1
+
+RETURN TRUE
+
+Now:
+
+Count = 6
+
+Output:
+
+TRUE
+
+Next, execute:
+
+ht.get(1012)
+
+Calculate:
+
+b ← 1012 % 15
+b ← 7
+
+Bucket 7 is now empty.
+
+RETURN NULL
+
+Output:
+
+NULL
+
+STEP 8: REMOVE THE SAME KEY AGAIN
+
+Execute:
+
+ht.remove(1012)
+
+Calculate:
+
+b ← 1012 % 15
+b ← 7
+
+Bucket 7 is already empty.
+
+No matching pair is found.
+
+RETURN FALSE
+
+Output:
+
+FALSE
