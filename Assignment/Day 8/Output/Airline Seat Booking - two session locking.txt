@@ -1,0 +1,8 @@
+Two sessions booking flight 1, seat 2B
+
+Session A locks the seat with FOR UPDATE, status = AVAILABLE
+Session B calls sp_book_seat for the same seat
+After 3 seconds session B is still waiting: True
+Session A inserts the booking and commits
+Session B result: REJECTED: Seat is not available (waited 3.0 s)
+Bookings for seat 2B: 1
